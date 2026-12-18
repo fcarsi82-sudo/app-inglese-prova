@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .b.me{background:var(--blu);color:#fff;border-radius:16px 16px 4px 16px;margin:0 0 8px 28px}
 .fix{border-left:4px solid var(--ok);background:var(--card);padding:8px 10px;margin:0 0 8px;border-radius:8px;font-size:15px}
 .mut{color:var(--mut);font-size:13px}
+.hint{border-left:4px solid #d4a017;background:var(--card);padding:8px 10px;margin:0 0 8px;border-radius:8px;font-size:15px}
 #st{min-height:22px}
 .hide{display:none}
 .tr{margin-top:6px;font-size:15px;color:var(--mut)}.tr summary{cursor:pointer;min-height:32px;color:var(--ink);opacity:.8}
@@ -56,7 +57,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   <div id="log"></div>
   <div id="st" class="mut"></div>
   <button id="rec">🎙 Premi e parla</button>
-  <div class="row" style="margin-top:8px"><button id="again">🔁 Ripeti l'ultima</button><button id="end">✅ Fine e riepilogo</button></div>
+  <div class="row" style="margin-top:8px"><button id="help">💡 Aiutami</button><button id="again">🔁 Ripeti</button><button id="end">✅ Fine</button></div>
+  <p class="mut">Bloccato su una parola? Dilla in italiano dentro la frase («I need a… cerotto») oppure chiedi «how do you say…?».</p>
   <details style="margin-top:10px"><summary class="mut">Scrivi invece di parlare (per prove)</summary>
     <div class="row" style="margin-top:6px"><input id="txt" placeholder="type in English"><button id="send" style="flex:0 0 auto">Invia</button></div></details>
   <p class="mut" id="stats"></p>
@@ -77,12 +79,13 @@ const $=i=>document.getElementById(i);
 const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 $('scen').innerHTML=SCEN.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
 for(const i of['key','who','scen','lvl','voice']){const v=ls.get('pv_'+i);if(v)$(i).value=v}
-let hist=[],scen,ac,rec,chunks=[],stream,busy=false,lastReply='',tok={in:0,out:0,audio:0},turns=0,times=[];
+let hist=[],scen,ac,rec,chunks=[],stream,busy=false,lastReply='',tok={in:0,out:0,audio:0},turns=0,times=[],words=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=t=>$('st').textContent=t;
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('log').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'})}
 function sys(){const s=SCEN.find(x=>x[0]===scen);return `You are ${s[2]}. You talk with ${esc($('who').value)||'the user'}, an Italian adult learning English at CEFR level ${$('lvl').value}. Stay in character, speak natural British English adapted to level ${$('lvl').value}: short sentences, max 2 sentences per reply, always end with a question or prompt so the conversation continues. The user's goal: ${s[3]}.
-You receive the user's turn as audio (or text). Return ONLY JSON: {"heard": exact transcription of what the user said in English (keep their mistakes), "reply": your spoken reply in English, "it": Italian translation of your reply, "fix": ONLY if the user made a real grammar or vocabulary mistake, a short, kind correction IN ITALIAN with the corrected English sentence; otherwise an empty string. Never invent mistakes, never comment on names or accent}.`}
+You receive the user's turn as audio (or text). Return ONLY JSON: {"heard": exact transcription of what the user said in English (keep their mistakes), "reply": your spoken reply in English, "it": Italian translation of your reply, "word": if the user used Italian words or asked how to say something (e.g. "come si dice", "how do you say"), give the English for them in the form "cerotto = plaster (UK) / band-aid (US)", several separated by "; ", otherwise an empty string, "fix": ONLY if the user made a real grammar or vocabulary mistake, a short, kind correction IN ITALIAN with the corrected English sentence; otherwise an empty string. Never invent mistakes, never comment on names or accent; Italian words used because the user did not know the English word are NOT mistakes: they go in "word"}.
+The user may get stuck and mix Italian into English: understand them, never stop the scene, never lecture, reply in character in English as if they had said it in English (you may naturally use the English word in your reply).`}
 async function call(model,body,tries){
  const r=await fetch(API+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));
@@ -112,7 +115,7 @@ async function turn(part,label){
  try{const{j,m}=await ask(body);const txt=j.candidates[0].content.parts.map(p=>p.text||'').join('');let o;try{o=JSON.parse(txt)}catch(e){o={heard:label||'?',reply:txt,fix:''}}
   const sec=(performance.now()-t0)/1000;times.push(sec);turns++;st('');const sp=speak(o.reply);
   const u=j.usageMetadata||{};tok.in+=u.promptTokenCount||0;tok.out+=u.candidatesTokenCount||0;(u.promptTokensDetails||[]).forEach(d=>{if(d.modality==='AUDIO')tok.audio+=d.tokenCount});
-  add('b me',esc(o.heard||label));if(o.fix)add('fix','✏️ '+esc(o.fix));
+  add('b me',esc(o.heard||label));if(o.word){add('hint','💡 '+esc(o.word));words.push(o.word)}if(o.fix)add('fix','✏️ '+esc(o.fix));
   add('b',esc(o.reply)+(o.it?`<details class="tr"><summary>🇮🇹 Traduci</summary>${esc(o.it)}</details>`:''));
   hist.push({role:'user',parts:[{text:o.heard||label||'Hello'}]},{role:'model',parts:[{text:o.reply||''}]});lastReply=o.reply;
   $('stats').textContent=`Turni: ${turns} · ultima risposta in ${sec.toFixed(1)} s (media ${(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)} s) · modello ${m} · token: ${tok.in} in (di cui audio ${tok.audio}), ${tok.out} out`;
@@ -136,9 +139,16 @@ $('rec').onclick=async()=>{
  rec.start();$('rec').classList.add('on');$('rec').textContent='⏹ Sto ascoltando… premi per finire';st('')};
 $('send').onclick=()=>{const t=$('txt').value.trim();if(!t||busy)return;unlock();$('txt').value='';turn({text:t},t)};
 $('again').onclick=()=>{unlock();speak(lastReply)};
+$('help').onclick=async()=>{
+ if(busy||!hist.length)return;busy=true;$('rec').disabled=true;st('Cerco qualche idea…');
+ try{const{j}=await ask({systemInstruction:{parts:[{text:sys()}]},contents:[...hist,{role:'user',parts:[{text:'(I am stuck. Do NOT continue the scene. Suggest exactly 2 short, different things I could say next, at my level. Return ONLY JSON: {"options":[{"en":"...","it":"Italian translation"},{"en":"...","it":"..."}]})'}]}],generationConfig:{responseMimeType:'application/json'}});
+  const o=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||'').join(''));
+  add('hint','💡 Potresti dire:'+(o.options||[]).map(x=>`<br>• <b>${esc(x.en)}</b><br><span class="mut">${esc(x.it)}</span>`).join('')+'<br><span class="mut">Ora premi «Premi e parla» e dilla tu.</span>');st('')}
+ catch(e){st('Errore: '+e.message)}
+ busy=false;$('rec').disabled=false};
 $('end').onclick=async()=>{
  if(busy||!hist.length)return;busy=true;st('Preparo il riepilogo…');
- try{const{j}=await ask({contents:[{role:'user',parts:[{text:'Questa è una conversazione di pratica di inglese. Il primo ruolo "user" è lo studente italiano. Scrivi in italiano, breve: 1) cosa ha fatto bene, 2) i 3 errori più importanti con la frase corretta, 3) 3 frasi utili da ripassare. Testo semplice, senza markdown.\n\n'+hist.map(h=>(h.role==='user'?'STUDENTE: ':'IA: ')+h.parts[0].text).join('\n')}]}]});
+ try{const{j}=await ask({contents:[{role:'user',parts:[{text:'Questa è una conversazione di pratica di inglese. Il primo ruolo "user" è lo studente italiano. Scrivi in italiano, breve: 1) cosa ha fatto bene, 2) i 3 errori più importanti con la frase corretta, 3) 3 frasi utili da ripassare, 4) "Parole che ti mancavano": elenca queste (se la lista è vuota scrivi "nessuna"): '+(words.join('; ')||'nessuna')+'. Se lo studente ha usato spesso l\'italiano, consiglia con gentilezza la prossima volta di provare a descrivere la cosa con parole semplici (es. "the thing you use for…"). Testo semplice, senza markdown.\n\n'+hist.map(h=>(h.role==='user'?'STUDENTE: ':'IA: ')+h.parts[0].text).join('\n')}]}]});
   add('card',esc(j.candidates[0].content.parts.map(p=>p.text||'').join('')).replace(/\n/g,'<br>'));st('')}catch(e){st('Errore: '+e.message)}
  busy=false;
  const b=document.createElement('button');b.className='big';b.textContent='Nuova conversazione';b.onclick=()=>location.reload();$('log').appendChild(b)};
