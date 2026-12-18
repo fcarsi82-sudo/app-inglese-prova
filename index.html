@@ -3,97 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#012169">
+<meta name="theme-color" content="#fff8ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Inglese prova">
 <link rel="manifest" href="manifest.json">
 <title>App Inglese prova voce</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0b1020);--card:light-dark(#fff,#151c33);--ink:light-dark(#111827,#eef1f8);--mut:light-dark(#5b6476,#a3abc0);--blu:#012169;--red:#c8102e;--ok:#1a8a52;--line:light-dark(#dfe3ec,#26304f)}
+:root{color-scheme:light;--bg:#fff8ef;--ink:#2a1d10;--mut:#8a6a45;--line:#f0dcc2;--or:#ff8a3d;--red:#ff5a5f;--redd:#cc3d42;--blu:#2f80ff;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{background:var(--blu);color:#fff;padding:14px 16px}
-header h1{margin:0;font-size:20px}header p{margin:0;opacity:.8;font-size:14px}
-main{max-width:560px;margin:0 auto;padding:14px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
-label{display:block;margin:8px 0 4px;font-weight:600}
-input,select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 14px;background:light-dark(#e4e9f5,#243058);color:var(--ink)}
-button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.big{background:var(--red);color:#fff;font-weight:700;width:100%;font-size:18px}
-#rec{min-height:84px;font-size:20px;width:100%;background:var(--red);color:#fff;font-weight:700;margin-top:8px}
-#rec.on{background:var(--ok)}
-#rec:disabled{opacity:.5}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-.b{border-radius:16px 16px 16px 4px;padding:10px 12px;margin:0 28px 8px 0;background:light-dark(#e4e9f5,#243058)}
-.b.me{background:var(--blu);color:#fff;border-radius:16px 16px 4px 16px;margin:0 0 8px 28px}
-.fix{border-left:4px solid var(--ok);background:var(--card);padding:8px 10px;margin:0 0 8px;border-radius:8px;font-size:15px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.hide{display:none!important}
 .mut{color:var(--mut);font-size:13px}
-.hint{border-left:4px solid #d4a017;background:var(--card);padding:8px 10px;margin:0 0 8px;border-radius:8px;font-size:15px}
-#st{min-height:22px}
-.hide{display:none}
-.tr{margin-top:6px;font-size:15px;color:var(--mut)}.tr summary{cursor:pointer;min-height:32px;color:var(--ink);opacity:.8}
+.btn3d{border:2px solid var(--line);background:#fff;border-radius:14px;box-shadow:0 3px 0 var(--line);font-weight:700;color:var(--mut);min-height:44px;padding:8px 6px}
+.btn3d:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.main3d{width:100%;min-height:62px;border:0;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 0 var(--redd)}
+.main3d:active{transform:translateY(3px);box-shadow:0 2px 0 var(--redd)}
+.main3d:disabled{opacity:.55}
+/* --- impostazioni --- */
+#setup{max-width:520px;margin:0 auto;padding:22px 16px 30px}
+.hello{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hello .char{width:64px;height:64px;font-size:40px;border-radius:20px}
+.hello h1{margin:0;font-size:22px}.hello p{margin:0;color:var(--mut);font-size:14px}
+.box{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:#fffdf9;color:var(--ink)}
+.scens{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scens button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 8px;text-align:left;box-shadow:0 3px 0 var(--line);display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;min-height:56px}
+.scens button span{font-size:26px}
+.scens button[aria-pressed=true]{border-color:var(--or);background:#fff1e3;box-shadow:0 3px 0 #f4b98a}
+/* --- conversazione --- */
+#talk{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px 6px}
+.top .x{border:0;background:none;font-size:22px;color:#a08a70;min-width:44px;min-height:44px}
+.prog{flex:1;height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.prog div{width:0;height:100%;background:var(--or);border-radius:999px;transition:width .4s}
+.pts{font-weight:800;color:var(--or);min-width:44px;text-align:right}
+.goal{margin:2px 16px 8px;font-size:13px;color:var(--mut)}
+.scene{margin:0 16px;background:linear-gradient(180deg,#ffe3c4,#ffd2a1);border-radius:24px;padding:14px;display:flex;gap:12px;align-items:flex-end}
+.char{width:84px;height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;font-size:52px;flex:none;box-shadow:0 3px 0 #e8b98a}
+.say{background:#fff;border-radius:18px 18px 18px 4px;padding:10px 12px;font-size:17px;font-weight:600;box-shadow:0 3px 0 #ecd2b2;flex:1}
+.say .it{display:block;font-weight:400;color:#9a7d5c;font-size:14px;margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+.think{color:var(--mut);font-weight:500}
+.pills{display:flex;gap:8px;margin:10px 16px 0}
+.pills button{flex:1;font-size:13px}
+.pills button[aria-pressed=true]{border-color:var(--or);color:var(--or)}
+.mine{margin:14px 16px 0 auto;align-self:flex-end;background:var(--blu);color:#fff;border-radius:18px 18px 4px 18px;padding:9px 12px;font-size:15px;max-width:80%}
+.fb{margin:10px 16px 0;border-radius:16px;padding:10px 12px;font-size:14px}
+.fb.ok{background:#dff6e8;color:#11623a;border:2px solid #a9e5c2}
+.fb.w{background:#fff1c7;color:#6b4c00;border:2px solid #f3d77a}
+.fb.h{background:#e8f1ff;color:#163d7a;border:2px solid #b9d2fb}
+.fb.sum{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);white-space:pre-wrap}
+.fb b{font-weight:800}
+.sp{flex:1;min-height:12px}
+.bar{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,248,239,0),var(--bg) 22%);padding:16px 16px 18px}
+#st{min-height:20px;text-align:center;margin-bottom:6px}
+#rec.on{background:#2fb36d;box-shadow:0 5px 0 #23864f;animation:pul 1.2s infinite}
+@keyframes pul{50%{filter:brightness(1.12)}}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;font-size:14px}
+#hist{margin:10px 16px 0}
+#hist .h{margin:0 0 8px;padding:8px 10px;border-radius:14px;font-size:14px}
+#hist .ai{background:#fff;border:2px solid var(--line)}
+#hist .me{background:var(--blu);color:#fff;margin-left:30px}
+#hist .nt{background:#fff1c7;color:#6b4c00}
+.write{margin:8px 16px 0}.write summary{color:var(--mut);font-size:13px;min-height:32px}
+.write div{display:flex;gap:8px}.write button{flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Prova: conversazione a voce</h1><p>Modo «a turni»: premi, parla, premi di nuovo</p></header>
-<main>
-<section class="card" id="setup">
-  <label for="key">Chiave Gemini (resta solo su questo telefono)</label>
-  <input id="key" type="password" autocomplete="off" placeholder="incolla la chiave">
-  <label for="who">Chi sei</label>
-  <input id="who" placeholder="Flavio">
-  <label for="scen">Situazione</label>
-  <select id="scen"></select>
+
+<section id="setup">
+ <div class="hello"><div class="char">🇬🇧</div><div><h1>Parliamo inglese</h1><p>Prova della conversazione a voce</p></div></div>
+ <div class="box">
+  <label>Dove vuoi andare oggi?</label>
+  <div class="scens" id="scens"></div>
+ </div>
+ <div class="box">
+  <label for="who">Come ti chiami</label><input id="who" placeholder="Flavio">
   <label for="lvl">Livello</label>
   <select id="lvl"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select>
-  <label for="voice">Voce dell'IA</label>
+  <label for="voice">Voce del personaggio</label>
   <select id="voice"><option value="tel">Voce del telefono (gratis)</option><option value="gem">Voce Gemini (qualità, a pagamento)</option></select>
-  <button class="big" id="go" style="margin-top:12px">Inizia la conversazione</button>
-  <p class="mut">Prova tecnica: la chiave è salvata solo nella memoria di questo browser. Nell'app vera starà su un server.</p>
+  <label for="key">Chiave Gemini</label>
+  <input id="key" type="password" autocomplete="off" placeholder="incolla la chiave">
+  <p class="mut" style="margin:6px 0 0">Resta solo su questo telefono. Nell'app vera starà su un server.</p>
+ </div>
+ <button class="main3d" id="go">Iniziamo!</button>
+ <p class="mut" id="st0" style="text-align:center"></p>
 </section>
+
 <section id="talk" class="hide">
-  <div class="card mut" id="goal"></div>
-  <div id="log"></div>
+ <div class="top"><button class="x" id="x" aria-label="Fine conversazione">✕</button><div class="prog" aria-hidden="true"><div id="pg"></div></div><span class="pts" id="pts">⚡ 0</span></div>
+ <div class="goal" id="goal"></div>
+ <div class="scene"><div class="char" id="char">🙂</div><div class="say" id="say" aria-live="polite"><span class="think">…</span></div></div>
+ <div class="pills"><button class="btn3d" id="again">🔊 Riascolta</button><button class="btn3d" id="slow">🐢 Più lento</button><button class="btn3d" id="tr" aria-pressed="false">🇮🇹 Traduci</button></div>
+ <div id="cur"></div>
+ <div id="hist" class="hide"></div>
+ <details class="write"><summary>Scrivi invece di parlare</summary><div><input id="txt" placeholder="type in English"><button class="btn3d" id="send">Invia</button></div></details>
+ <div class="sp"></div>
+ <div class="bar">
   <div id="st" class="mut"></div>
-  <button id="rec">🎙 Premi e parla</button>
-  <div class="row" style="margin-top:8px"><button id="help">💡 Aiutami</button><button id="again">🔁 Ripeti</button><button id="end">✅ Fine</button></div>
-  <p class="mut">Bloccato su una parola? Dilla in italiano dentro la frase («I need a… cerotto») oppure chiedi «how do you say…?».</p>
-  <details style="margin-top:10px"><summary class="mut">Scrivi invece di parlare (per prove)</summary>
-    <div class="row" style="margin-top:6px"><input id="txt" placeholder="type in English"><button id="send" style="flex:0 0 auto">Invia</button></div></details>
-  <p class="mut" id="stats"></p>
+  <button class="main3d" id="rec">🎙 Tocca e parla</button>
+  <div class="row"><button class="btn3d" id="help">💡 Aiutami</button><button class="btn3d" id="story" aria-pressed="false">📜 Storia</button><button class="btn3d" id="end">✅ Fine</button></div>
+  <p class="mut" id="stats" style="text-align:center;margin:10px 0 0;font-size:11.5px"></p>
+ </div>
 </section>
-</main>
+
 <script>
 {
 const MODELS0=['gemini-3.1-flash-lite','gemini-flash-lite-latest','gemini-3.5-flash-lite','gemini-flash-latest'];
 const TTS='gemini-3.8-flash-lite-tts';
 const API='https://generativelanguage.googleapis.com/v1beta/models/';
+const GOALTURNS=8;
 const SCEN=[
- ['hotel','Check-in in albergo','a hotel receptionist in London','give your name, say how many nights, ask what time breakfast is'],
- ['bar','Al bar','a barista in a London café','order a drink and something to eat, ask the price'],
- ['train','Biglietto del treno','a ticket office clerk at a UK train station','buy a return ticket to Oxford, ask the platform and the time'],
- ['doctor','Dal medico','a GP (family doctor) in the UK','explain you have a sore throat since 3 days and ask what to do'],
- ['free','Conversazione libera','a friendly English friend','talk about your day, your work and your hobbies']];
+ ['hotel','🛎️','Albergo','a hotel receptionist in London','give your name, say how many nights, ask what time breakfast is','dai il nome, di\' quante notti, chiedi l\'orario della colazione','🧑‍💼'],
+ ['bar','☕','Al bar','a barista in a London café','order a drink and something to eat, ask the price','ordina da bere e da mangiare, chiedi il prezzo','🧑‍🍳'],
+ ['train','🚆','Treno','a ticket office clerk at a UK train station','buy a return ticket to Oxford, ask the platform and the time','compra un andata e ritorno per Oxford, chiedi binario e orario','👩‍💼'],
+ ['chem','💊','Farmacia','a pharmacist in a UK chemist shop','buy something for a small cut on your finger and ask how to use it','compra qualcosa per un taglio al dito e chiedi come usarlo','🧑‍⚕️'],
+ ['doctor','🩺','Dal medico','a GP (family doctor) in the UK','explain you have a sore throat since 3 days and ask what to do','spiega che hai mal di gola da 3 giorni e chiedi cosa fare','👨‍⚕️'],
+ ['free','💬','Chiacchiera','a friendly English friend','talk about your day, your work and your hobbies','parla della tua giornata, del lavoro e degli hobby','🧑']];
 const $=i=>document.getElementById(i);
 const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-$('scen').innerHTML=SCEN.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
-for(const i of['key','who','scen','lvl','voice']){const v=ls.get('pv_'+i);if(v)$(i).value=v}
-let hist=[],scen,ac,rec,chunks=[],stream,busy=false,lastReply='',tok={in:0,out:0,audio:0},turns=0,times=[],words=[];
+let scen=ls.get('pv_scen')||'bar';if(!SCEN.some(s=>s[0]===scen))scen='bar';
+function drawScens(){$('scens').innerHTML=SCEN.map(s=>`<button type="button" data-s="${s[0]}" aria-pressed="${s[0]===scen}"><span>${s[1]}</span>${s[2]}</button>`).join('')}
+drawScens();$('scens').onclick=e=>{const b=e.target.closest('button');if(!b)return;scen=b.dataset.s;drawScens()};
+for(const i of['key','who','lvl','voice']){const v=ls.get('pv_'+i);if(v)$(i).value=v}
+let hist=[],ac,rec,chunks=[],stream,busy=false,cur={reply:'',it:''},showIt=false,tok={in:0,out:0,audio:0},turns=0,uturns=0,pts=0,times=[],words=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=()=>SCEN.find(x=>x[0]===scen);
 const st=t=>$('st').textContent=t;
-function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('log').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'})}
-function sys(){const s=SCEN.find(x=>x[0]===scen);return `You are ${s[2]}. You talk with ${esc($('who').value)||'the user'}, an Italian adult learning English at CEFR level ${$('lvl').value}. Stay in character, speak natural British English adapted to level ${$('lvl').value}: short sentences, max 2 sentences per reply, always end with a question or prompt so the conversation continues. The user's goal: ${s[3]}.
+function hlog(cls,html){const d=document.createElement('div');d.className='h '+cls;d.innerHTML=html;$('hist').appendChild(d)}
+function fb(cls,html){const d=document.createElement('div');d.className='fb '+cls;d.innerHTML=html;$('cur').appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function drawSay(){$('say').innerHTML=esc(cur.reply)+(showIt&&cur.it?`<span class="it">🇮🇹 ${esc(cur.it)}</span>`:'');$('tr').setAttribute('aria-pressed',showIt)}
+function score(){$('pts').textContent='⚡ '+pts;$('pg').style.width=Math.min(100,uturns/GOALTURNS*100)+'%'}
+function sys(){const s=S();return `You are ${s[3]}. You talk with ${esc($('who').value)||'the user'}, an Italian adult learning English at CEFR level ${$('lvl').value}. Stay in character, speak natural British English adapted to level ${$('lvl').value}: short sentences, max 2 sentences per reply, always end with a question or prompt so the conversation continues. The user's goal: ${s[4]}.
 You receive the user's turn as audio (or text). Return ONLY JSON: {"heard": exact transcription of what the user said in English (keep their mistakes), "reply": your spoken reply in English, "it": Italian translation of your reply, "word": if the user used Italian words or asked how to say something (e.g. "come si dice", "how do you say"), give the English for them in the form "cerotto = plaster (UK) / band-aid (US)", several separated by "; ", otherwise an empty string, "fix": ONLY if the user made a real grammar or vocabulary mistake, a short, kind correction IN ITALIAN with the corrected English sentence; otherwise an empty string. Never invent mistakes, never comment on names or accent; Italian words used because the user did not know the English word are NOT mistakes: they go in "word"}.
 The user may get stuck and mix Italian into English: understand them, never stop the scene, never lecture, reply in character in English as if they had said it in English (you may naturally use the English word in your reply).`}
-async function call(model,body,tries){
+async function call(model,body){
  const r=await fetch(API+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));
  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
  return j}
 async function ask(body){
  const good=ls.get('pv_model'),list=good&&MODELS0.includes(good)?[good,...MODELS0.filter(x=>x!==good)]:MODELS0;
- let last;for(const m of list){for(let k=0;k<(m===list[0]?2:1);k++){try{st(`Penso… (${m})`);const j=await call(m,body);ls.set('pv_model',m);return{j,m}}catch(e){last=e;if(e.status===400&&body.generationConfig&&body.generationConfig.thinkingConfig){delete body.generationConfig.thinkingConfig;continue}if(e.status===401||e.status===403)throw e;if(e.status!==503&&e.status!==429&&e.status!==500)break;await new Promise(r=>setTimeout(r,800))}}}
+ let last;for(const m of list){for(let k=0;k<(m===list[0]?2:1);k++){try{st('Ci penso…');const j=await call(m,body);ls.set('pv_model',m);return{j,m}}catch(e){last=e;if(e.status===401||e.status===403)throw e;if(e.status!==503&&e.status!==429&&e.status!==500)break;await new Promise(r=>setTimeout(r,800))}}}
  throw last}
 function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 function wav(pcm16,rate){const b=new ArrayBuffer(44+pcm16.byteLength),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+pcm16.byteLength,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm16.byteLength,true);new Uint8Array(b,44).set(new Uint8Array(pcm16.buffer,pcm16.byteOffset,pcm16.byteLength));return b}
@@ -103,55 +160,66 @@ async function toWav16k(blob){
  const len=Math.ceil(dec.duration*16000),oc=new OfflineAudioContext(1,len,16000),src=oc.createBufferSource();src.buffer=dec;src.connect(oc.destination);src.start();
  const out=(await oc.startRendering()).getChannelData(0),pcm=new Int16Array(out.length);for(let i=0;i<out.length;i++){const x=Math.max(-1,Math.min(1,out[i]));pcm[i]=x<0?x*0x8000:x*0x7fff}
  return{data:b64(wav(pcm,16000)),sec:dec.duration}}
-async function speak(t){
+function telVoice(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+async function speak(t,slow){
  if(!t)return;
- if($('voice').value==='gem'){try{st('Preparo la voce…');const j=await call(TTS,{contents:[{parts:[{text:'Say in a warm, natural British accent: '+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}});
+ if($('voice').value==='gem'&&!slow){try{st('Preparo la voce…');const j=await call(TTS,{contents:[{parts:[{text:'Say in a warm, natural British accent: '+t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Charon'}}}}});
    const p=j.candidates[0].content.parts.find(x=>x.inlineData),bin=atob(p.inlineData.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-   const mt=p.inlineData.mimeType,rate=+((mt.match(/rate=(\d+)/)||[])[1]||24000),buf=await ac.decodeAudioData(/wav/i.test(mt)?u.buffer:wav(new Int16Array(u.buffer),rate));const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start();st('');return}catch(e){st('Voce Gemini non riuscita ('+e.message+'): uso quella del telefono')}}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-async function turn(part,label){
+   const mt=p.inlineData.mimeType,rate=+((mt.match(/rate=(\d+)/)||[])[1]||24000),buf=await ac.decodeAudioData(/wav/i.test(mt)?u.buffer:wav(new Int16Array(u.buffer),rate));const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start();st('');return}catch(e){st('Voce Gemini non riuscita: uso quella del telefono')}}
+ telVoice(t,slow?.7:.92)}
+async function turn(part,label,isUser){
  busy=true;$('rec').disabled=true;const t0=performance.now();
+ if(isUser){$('cur').innerHTML='';if(label)fb('h','🗣 '+esc(label))}
  const body={systemInstruction:{parts:[{text:sys()}]},contents:[...hist,{role:'user',parts:[part]}],generationConfig:{responseMimeType:'application/json'}};
- try{const{j,m}=await ask(body);const txt=j.candidates[0].content.parts.map(p=>p.text||'').join('');let o;try{o=JSON.parse(txt)}catch(e){o={heard:label||'?',reply:txt,fix:''}}
-  const sec=(performance.now()-t0)/1000;times.push(sec);turns++;st('');const sp=speak(o.reply);
+ try{const{j,m}=await ask(body);const txt=j.candidates[0].content.parts.map(p=>p.text||'').join('');let o;try{o=JSON.parse(txt)}catch(e){o={heard:label||'',reply:txt,it:'',fix:''}}
+  const sec=(performance.now()-t0)/1000;times.push(sec);turns++;st('');
+  cur={reply:o.reply||'',it:o.it||''};showIt=false;drawSay();const sp=speak(cur.reply);
   const u=j.usageMetadata||{};tok.in+=u.promptTokenCount||0;tok.out+=u.candidatesTokenCount||0;(u.promptTokensDetails||[]).forEach(d=>{if(d.modality==='AUDIO')tok.audio+=d.tokenCount});
-  add('b me',esc(o.heard||label));if(o.word){add('hint','💡 '+esc(o.word));words.push(o.word)}if(o.fix)add('fix','✏️ '+esc(o.fix));
-  add('b',esc(o.reply)+(o.it?`<details class="tr"><summary>🇮🇹 Traduci</summary>${esc(o.it)}</details>`:''));
-  hist.push({role:'user',parts:[{text:o.heard||label||'Hello'}]},{role:'model',parts:[{text:o.reply||''}]});lastReply=o.reply;
-  $('stats').textContent=`Turni: ${turns} · ultima risposta in ${sec.toFixed(1)} s (media ${(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)} s) · modello ${m} · token: ${tok.in} in (di cui audio ${tok.audio}), ${tok.out} out`;
+  if(isUser){$('cur').innerHTML='';const heard=o.heard||label||'';uturns++;
+   $('cur').insertAdjacentHTML('beforeend',`<div style="display:flex"><div class="mine">${esc(heard)}</div></div>`);hlog('me',esc(heard));
+   if(o.fix){fb('w','✏️ Quasi! '+esc(o.fix));hlog('nt','✏️ '+esc(o.fix));pts+=1}else{fb('ok','✅ Perfetto, continua così!');pts+=2}
+   if(o.word){fb('h','💡 Nuova parola: '+esc(o.word));hlog('nt','💡 '+esc(o.word));words.push(o.word)}
+   score()}
+  hlog('ai',`${S()[6]} ${esc(cur.reply)}${cur.it?`<br><span class="mut">🇮🇹 ${esc(cur.it)}</span>`:''}`);
+  hist.push({role:'user',parts:[{text:(isUser?(o.heard||label):'')||'Hello'}]},{role:'model',parts:[{text:cur.reply}]});
+  $('stats').textContent=`Risposta in ${sec.toFixed(1)} s (media ${(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)} s) · ${m} · token ${tok.in} in (audio ${tok.audio}) / ${tok.out} out`;
   await sp}
  catch(e){st('Errore: '+e.message)}
  busy=false;$('rec').disabled=false}
 $('go').onclick=async()=>{
- if(!$('key').value.trim()){st('Serve la chiave');$('key').focus();return}
- for(const i of['key','who','scen','lvl','voice'])ls.set('pv_'+i,$(i).value);
- unlock();scen=$('scen').value;const s=SCEN.find(x=>x[0]===scen);hist=[];$('log').innerHTML='';
- $('goal').textContent='🎯 '+s[1]+': '+s[3];$('setup').classList.add('hide');$('talk').classList.remove('hide');
- await turn({text:'(The conversation starts now. Greet me and open the scene. Put an empty string in "heard" and "fix".)'},'');
- $('log').firstChild&&$('log').firstChild.remove()};
+ if(!$('key').value.trim()){$('st0').textContent='Serve la chiave Gemini';$('key').focus();return}
+ for(const i of['key','who','lvl','voice'])ls.set('pv_'+i,$(i).value);ls.set('pv_scen',scen);
+ unlock();const s=S();hist=[];$('hist').innerHTML='';$('cur').innerHTML='';
+ $('char').textContent=s[6];$('goal').textContent='🎯 '+s[5];$('setup').classList.add('hide');$('talk').classList.remove('hide');score();
+ await turn({text:'(The conversation starts now. Greet me and open the scene. Put an empty string in "heard", "word" and "fix".)'},'',false)};
 $('rec').onclick=async()=>{
  if(busy)return;unlock();
  if(rec&&rec.state==='recording'){rec.stop();return}
  try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){st('Microfono non permesso: '+e.message);return}
  speechSynthesis.cancel();chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
- rec.onstop=async()=>{$('rec').classList.remove('on');$('rec').textContent='🎙 Premi e parla';const blob=new Blob(chunks,{type:rec.mimeType});
-  try{st('Converto l’audio…');const w=await toWav16k(blob);if(w.sec<0.4){st('Troppo corto, riprova');return}await turn({inlineData:{mimeType:'audio/wav',data:w.data}},'')}catch(e){st('Audio non leggibile: '+e.message)}};
- rec.start();$('rec').classList.add('on');$('rec').textContent='⏹ Sto ascoltando… premi per finire';st('')};
-$('send').onclick=()=>{const t=$('txt').value.trim();if(!t||busy)return;unlock();$('txt').value='';turn({text:t},t)};
-$('again').onclick=()=>{unlock();speak(lastReply)};
+ rec.onstop=async()=>{$('rec').classList.remove('on');$('rec').textContent='🎙 Tocca e parla';const blob=new Blob(chunks,{type:rec.mimeType});
+  try{st('Ascolto quello che hai detto…');const w=await toWav16k(blob);if(w.sec<0.4){st('Troppo corto, riprova');return}await turn({inlineData:{mimeType:'audio/wav',data:w.data}},'',true)}catch(e){st('Audio non leggibile: '+e.message)}};
+ rec.start();$('rec').classList.add('on');$('rec').textContent='⏹ Ti ascolto… tocca per finire';st('')};
+$('send').onclick=()=>{const t=$('txt').value.trim();if(!t||busy)return;unlock();$('txt').value='';turn({text:t},t,true)};
+$('again').onclick=()=>{unlock();speak(cur.reply)};
+$('slow').onclick=()=>{unlock();speak(cur.reply,true)};
+$('tr').onclick=()=>{showIt=!showIt;drawSay()};
+$('story').onclick=()=>{const h=$('hist').classList.toggle('hide');$('story').setAttribute('aria-pressed',!h);if(!h)$('hist').scrollIntoView({block:'start',behavior:'smooth'})};
 $('help').onclick=async()=>{
  if(busy||!hist.length)return;busy=true;$('rec').disabled=true;st('Cerco qualche idea…');
  try{const{j}=await ask({systemInstruction:{parts:[{text:sys()}]},contents:[...hist,{role:'user',parts:[{text:'(I am stuck. Do NOT continue the scene. Suggest exactly 2 short, different things I could say next, at my level. Return ONLY JSON: {"options":[{"en":"...","it":"Italian translation"},{"en":"...","it":"..."}]})'}]}],generationConfig:{responseMimeType:'application/json'}});
   const o=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||'').join(''));
-  add('hint','💡 Potresti dire:'+(o.options||[]).map(x=>`<br>• <b>${esc(x.en)}</b><br><span class="mut">${esc(x.it)}</span>`).join('')+'<br><span class="mut">Ora premi «Premi e parla» e dilla tu.</span>');st('')}
+  fb('h','💡 Potresti dire:'+(o.options||[]).map(x=>`<br>• <b>${esc(x.en)}</b><br><span class="mut">${esc(x.it)}</span>`).join('')+'<br><span class="mut">Ora tocca «Tocca e parla» e dilla tu.</span>');st('')}
  catch(e){st('Errore: '+e.message)}
  busy=false;$('rec').disabled=false};
-$('end').onclick=async()=>{
- if(busy||!hist.length)return;busy=true;st('Preparo il riepilogo…');
- try{const{j}=await ask({contents:[{role:'user',parts:[{text:'Questa è una conversazione di pratica di inglese. Il primo ruolo "user" è lo studente italiano. Scrivi in italiano, breve: 1) cosa ha fatto bene, 2) i 3 errori più importanti con la frase corretta, 3) 3 frasi utili da ripassare, 4) "Parole che ti mancavano": elenca queste (se la lista è vuota scrivi "nessuna"): '+(words.join('; ')||'nessuna')+'. Se lo studente ha usato spesso l\'italiano, consiglia con gentilezza la prossima volta di provare a descrivere la cosa con parole semplici (es. "the thing you use for…"). Testo semplice, senza markdown.\n\n'+hist.map(h=>(h.role==='user'?'STUDENTE: ':'IA: ')+h.parts[0].text).join('\n')}]}]});
-  add('card',esc(j.candidates[0].content.parts.map(p=>p.text||'').join('')).replace(/\n/g,'<br>'));st('')}catch(e){st('Errore: '+e.message)}
- busy=false;
- const b=document.createElement('button');b.className='big';b.textContent='Nuova conversazione';b.onclick=()=>location.reload();$('log').appendChild(b)};
+async function finish(){
+ if(busy)return;if(!uturns){location.reload();return}busy=true;$('rec').disabled=true;st('Preparo il riepilogo…');
+ try{const{j}=await ask({contents:[{role:'user',parts:[{text:'Questa è una conversazione di pratica di inglese. Il ruolo "STUDENTE" è lo studente italiano. Scrivi in italiano, breve: 1) cosa ha fatto bene, 2) i 3 errori più importanti con la frase corretta, 3) 3 frasi utili da ripassare, 4) "Parole che ti mancavano": elenca queste (se la lista è vuota scrivi "nessuna"): '+(words.join('; ')||'nessuna')+'. Se lo studente ha usato spesso l\'italiano, consiglia con gentilezza la prossima volta di provare a descrivere la cosa con parole semplici (es. "the thing you use for…"). Testo semplice, senza markdown.\n\n'+hist.filter(h=>h.parts[0].text!=='Hello').map(h=>(h.role==='user'?'STUDENTE: ':'IA: ')+h.parts[0].text).join('\n')}]}]});
+  $('cur').innerHTML='';$('say').innerHTML='Well done! See you next time 👋';$('pg').style.width='100%';
+  fb('sum','🏁 Riepilogo · ⚡ '+pts+' punti\n\n'+esc(j.candidates[0].content.parts.map(p=>p.text||'').join('')));st('')}
+ catch(e){st('Errore: '+e.message)}
+ busy=false;$('rec').textContent='🔄 Nuova conversazione';$('rec').disabled=false;$('rec').onclick=()=>location.reload()}
+$('end').onclick=finish;$('x').onclick=finish;
 }
 </script>
 </body>

@@ -3,7 +3,7 @@
   "short_name": "Inglese prova",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#012169",
-  "theme_color": "#012169",
+  "background_color": "#fff8ef",
+  "theme_color": "#fff8ef",
   "lang": "it"
 }
