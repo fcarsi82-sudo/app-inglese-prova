@@ -31,6 +31,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .mut{color:var(--mut);font-size:13px}
 #st{min-height:22px}
 .hide{display:none}
+.tr{margin-top:6px;font-size:15px;color:var(--mut)}.tr summary{cursor:pointer;min-height:32px;color:var(--ink);opacity:.8}
 </style>
 </head>
 <body>
@@ -63,7 +64,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </main>
 <script>
 {
-const MODELS=['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-flash-lite-latest','gemini-flash-latest'];
+const MODELS0=['gemini-3.1-flash-lite','gemini-flash-lite-latest','gemini-3.5-flash-lite','gemini-flash-latest'];
 const TTS='gemini-3.8-flash-lite-tts';
 const API='https://generativelanguage.googleapis.com/v1beta/models/';
 const SCEN=[
@@ -81,14 +82,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const st=t=>$('st').textContent=t;
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('log').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'})}
 function sys(){const s=SCEN.find(x=>x[0]===scen);return `You are ${s[2]}. You talk with ${esc($('who').value)||'the user'}, an Italian adult learning English at CEFR level ${$('lvl').value}. Stay in character, speak natural British English adapted to level ${$('lvl').value}: short sentences, max 2 sentences per reply, always end with a question or prompt so the conversation continues. The user's goal: ${s[3]}.
-You receive the user's turn as audio (or text). Return ONLY JSON: {"heard": exact transcription of what the user said in English (keep their mistakes), "reply": your spoken reply in English, "fix": ONLY if the user made a real grammar or vocabulary mistake, a short, kind correction IN ITALIAN with the corrected English sentence; otherwise an empty string. Never invent mistakes, never comment on names or accent}.`}
+You receive the user's turn as audio (or text). Return ONLY JSON: {"heard": exact transcription of what the user said in English (keep their mistakes), "reply": your spoken reply in English, "it": Italian translation of your reply, "fix": ONLY if the user made a real grammar or vocabulary mistake, a short, kind correction IN ITALIAN with the corrected English sentence; otherwise an empty string. Never invent mistakes, never comment on names or accent}.`}
 async function call(model,body,tries){
  const r=await fetch(API+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));
  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
  return j}
 async function ask(body){
- let last;for(const m of MODELS){for(let k=0;k<2;k++){try{st(`Penso… (${m})`);const j=await call(m,body);return{j,m}}catch(e){last=e;if(e.status===400&&body.generationConfig&&body.generationConfig.thinkingConfig){delete body.generationConfig.thinkingConfig;continue}if(e.status===401||e.status===403)throw e;if(e.status!==503&&e.status!==429&&e.status!==500)break;await new Promise(r=>setTimeout(r,800))}}}
+ const good=ls.get('pv_model'),list=good&&MODELS0.includes(good)?[good,...MODELS0.filter(x=>x!==good)]:MODELS0;
+ let last;for(const m of list){for(let k=0;k<(m===list[0]?2:1);k++){try{st(`Penso… (${m})`);const j=await call(m,body);ls.set('pv_model',m);return{j,m}}catch(e){last=e;if(e.status===400&&body.generationConfig&&body.generationConfig.thinkingConfig){delete body.generationConfig.thinkingConfig;continue}if(e.status===401||e.status===403)throw e;if(e.status!==503&&e.status!==429&&e.status!==500)break;await new Promise(r=>setTimeout(r,800))}}}
  throw last}
 function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 function wav(pcm16,rate){const b=new ArrayBuffer(44+pcm16.byteLength),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+pcm16.byteLength,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm16.byteLength,true);new Uint8Array(b,44).set(new Uint8Array(pcm16.buffer,pcm16.byteOffset,pcm16.byteLength));return b}
@@ -108,12 +110,13 @@ async function turn(part,label){
  busy=true;$('rec').disabled=true;const t0=performance.now();
  const body={systemInstruction:{parts:[{text:sys()}]},contents:[...hist,{role:'user',parts:[part]}],generationConfig:{responseMimeType:'application/json'}};
  try{const{j,m}=await ask(body);const txt=j.candidates[0].content.parts.map(p=>p.text||'').join('');let o;try{o=JSON.parse(txt)}catch(e){o={heard:label||'?',reply:txt,fix:''}}
-  const sec=(performance.now()-t0)/1000;times.push(sec);turns++;
+  const sec=(performance.now()-t0)/1000;times.push(sec);turns++;st('');const sp=speak(o.reply);
   const u=j.usageMetadata||{};tok.in+=u.promptTokenCount||0;tok.out+=u.candidatesTokenCount||0;(u.promptTokensDetails||[]).forEach(d=>{if(d.modality==='AUDIO')tok.audio+=d.tokenCount});
-  add('b me',esc(o.heard||label));if(o.fix)add('fix','✏️ '+esc(o.fix));add('b',esc(o.reply));
+  add('b me',esc(o.heard||label));if(o.fix)add('fix','✏️ '+esc(o.fix));
+  add('b',esc(o.reply)+(o.it?`<details class="tr"><summary>🇮🇹 Traduci</summary>${esc(o.it)}</details>`:''));
   hist.push({role:'user',parts:[{text:o.heard||label||'Hello'}]},{role:'model',parts:[{text:o.reply||''}]});lastReply=o.reply;
   $('stats').textContent=`Turni: ${turns} · ultima risposta in ${sec.toFixed(1)} s (media ${(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)} s) · modello ${m} · token: ${tok.in} in (di cui audio ${tok.audio}), ${tok.out} out`;
-  st('');await speak(o.reply)}
+  await sp}
  catch(e){st('Errore: '+e.message)}
  busy=false;$('rec').disabled=false}
 $('go').onclick=async()=>{
